@@ -1,0 +1,52 @@
+<head>
+<title>Name App</title>
+</head>
+<style>
+*{
+  text-align:center;
+  font-size:60px;
+}
+body{
+background-color:honeydew;
+}
+</style>
+<body>
+<h1>Name App</h1>
+
+<form onsubmit ="show()">
+<input type="text" id="name" placeholder="Enter your Name"/>
+<br/>
+<br/>
+<input type="submit"/>
+</form>
+<h2 id="msg"></h2>
+<script>
+function show(){
+  event.preventDefault();
+
+  let name=document.getElementById("name");
+  let msg=document.getElementById("msg");
+
+  if (name.value === "")
+  {
+    msg.textContent="Please Enter Name";
+    name.focus();
+    return;
+   }
+
+   let d = new Date();
+   let hr= d.getHours();
+   
+   if (hr< 12)
+      msg.textContent="Good Morning " + name.value;
+
+   else if (hr < 16)
+      msg.textContent="Good Afternoon" + name.value;
+
+   else
+      msg.textContent="Good Evening" + name.value;
+
+}
+</script>
+</body>
+</head>
